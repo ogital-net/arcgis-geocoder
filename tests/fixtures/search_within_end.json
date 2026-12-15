@@ -1,0 +1,16 @@
+{
+  "spatialReference": { "wkid": 4326, "latestWkid": 4326 },
+  "candidates": [
+    {
+      "address": "Example postal area",
+      "location": { "x": 4.875, "y": 52.375 },
+      "score": 100.0,
+      "attributes": { "Addr_type": "PostalExt", "totalDetailed": "PostalExt=1,PointAddress=7" },
+      "extent": { "xmin": 4.8125, "ymin": 52.3125, "xmax": 4.9375, "ymax": 52.4375 }
+    }
+  ],
+  "total": 8,
+  "start": 9,
+  "num": 0,
+  "nextStart": -1
+}

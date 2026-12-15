@@ -1,0 +1,23 @@
+{
+  "spatialReference": { "wkid": 4326, "latestWkid": 4326 },
+  "candidates": [
+    {
+      "address": "Example postal area",
+      "location": { "x": 4.875, "y": 52.375 },
+      "score": 100.0,
+      "attributes": { "Addr_type": "PostalExt", "totalDetailed": "PostalExt=1,PointAddress=7" },
+      "extent": { "xmin": 4.8125, "ymin": 52.3125, "xmax": 4.9375, "ymax": 52.4375 }
+    },
+    {
+      "address": "1 Example Street",
+      "location": { "x": 4.890625, "y": 52.390625 },
+      "score": 100.0,
+      "attributes": { "Addr_type": "PointAddress" },
+      "extent": { "xmin": 4.875, "ymin": 52.375, "xmax": 4.90625, "ymax": 52.40625 }
+    }
+  ],
+  "total": 8,
+  "start": 1,
+  "num": 2,
+  "nextStart": 3
+}

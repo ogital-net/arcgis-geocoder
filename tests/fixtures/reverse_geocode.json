@@ -1,0 +1,15 @@
+{
+  "address": {
+    "LongLabel": "Example Point of Interest, Example City",
+    "Addr_type": "POI",
+    "City": "Example City"
+  },
+  "location": {
+    "x": -117.125,
+    "y": 34.0625,
+    "spatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326
+    }
+  }
+}

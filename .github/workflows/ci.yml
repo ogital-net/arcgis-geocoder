@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  fmt:
+    name: cargo fmt
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all --check
+
+  test:
+    name: test (${{ matrix.os }} / ${{ matrix.features }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2022]
+        features: [default]
+        include:
+          # Alternate JSON backends on Linux and macOS only; sonic-rs and
+          # simd-json don't build on Windows.
+          - os: ubuntu-24.04
+            features: sonic-rs,reqwest
+          - os: ubuntu-24.04
+            features: simd-json,reqwest
+          - os: ubuntu-24.04
+            features: serde_json
+          - os: ubuntu-24.04
+            features: serde_json,hyper-util
+          - os: macos-15
+            features: sonic-rs,reqwest
+          - os: macos-15
+            features: simd-json,reqwest
+          - os: macos-15
+            features: serde_json
+          - os: macos-15
+            features: serde_json,hyper-util
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo test
+        run: |
+          if [ "${{ matrix.features }}" = "default" ]; then
+            cargo test
+          else
+            cargo test --no-default-features --features ${{ matrix.features }}
+          fi
+
+  clippy:
+    name: clippy (${{ matrix.os }} / ${{ matrix.features }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2022]
+        features: [default]
+        include:
+          - os: ubuntu-24.04
+            features: sonic-rs,reqwest
+          - os: ubuntu-24.04
+            features: simd-json,reqwest
+          - os: ubuntu-24.04
+            features: serde_json
+          - os: ubuntu-24.04
+            features: serde_json,hyper-util
+          - os: macos-15
+            features: sonic-rs,reqwest
+          - os: macos-15
+            features: simd-json,reqwest
+          - os: macos-15
+            features: serde_json
+          - os: macos-15
+            features: serde_json,hyper-util
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo clippy
+        run: |
+          if [ "${{ matrix.features }}" = "default" ]; then
+            cargo clippy --all-targets -- -D warnings -W clippy::pedantic
+          else
+            cargo clippy --all-targets --no-default-features --features ${{ matrix.features }} -- -D warnings -W clippy::pedantic
+          fi
+
+  msrv:
+    name: MSRV 1.88 (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2022]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.88.0
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build

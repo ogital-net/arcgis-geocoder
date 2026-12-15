@@ -1,0 +1,14 @@
+{
+  "suggestions": [
+    {
+      "text": "Coffee Shop",
+      "magicKey": "collection-fixture-key",
+      "isCollection": true
+    },
+    {
+      "text": "Example Cafe, Example City",
+      "magicKey": "point-fixture-key",
+      "isCollection": false
+    }
+  ]
+}
